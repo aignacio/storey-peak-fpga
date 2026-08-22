@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate static site
+        run: npm test
+
+      - name: Prepare Pages artifact
+        env:
+          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          repo_name="${REPOSITORY#*/}"
+          if [ "$repo_name" = "${OWNER}.github.io" ]; then
+            site_url="https://${OWNER}.github.io/"
+          else
+            site_url="https://${OWNER}.github.io/${repo_name}/"
+          fi
+          mkdir _site
+          cp index.html styles.css script.js .nojekyll _site/
+          cp -R assets data _site/
+          sed -i "s|__SITE_URL__|${site_url}|g" _site/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

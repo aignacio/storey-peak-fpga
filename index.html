@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b100e" />
+    <meta name="description" content="Board architecture, component map, interface details, and community-derived FPGA pin assignments for the Microsoft Azure Storey Peak accelerator card." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="__SITE_URL__" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Storey Peak FPGA // Technical Reference" />
+    <meta property="og:description" content="Technical documentation for the Stratix V, dual QSFP+, bifurcated PCIe Gen3, DDR3L, and FPGA pin assignments." />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:image" content="__SITE_URL__assets/storey-peak-board.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Storey Peak FPGA // Technical Reference" />
+    <meta name="twitter:description" content="Storey Peak board architecture, interfaces, and searchable FPGA pin assignments." />
+    <meta name="twitter:image" content="__SITE_URL__assets/storey-peak-board.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>Storey Peak FPGA // Technical Reference</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Storey Peak FPGA Technical Reference",
+        "description": "An interactive community hardware map and pin reference for the Microsoft Azure Storey Peak FPGA accelerator card.",
+        "about": "Microsoft Azure Storey Peak FPGA accelerator card",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to board layout</a>
+
+    <header class="site-header">
+      <div class="system-bar">
+        <span><i class="status-dot" aria-hidden="true"></i> unofficial technical reference</span>
+        <span class="system-id">X930613-001 // 861309-001 REV B</span>
+      </div>
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="wordmark" href="#top" aria-label="Storey Peak home">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22h22M6 18l5-8 4 5 3-6 4 9M14 3v4M11 5h6"/></svg>
+          <span>STOREY_PEAK</span>
+        </a>
+        <div class="nav-links">
+          <a href="#architecture">Architecture</a>
+          <a href="#interfaces">Interfaces</a>
+          <a href="#pinout">Pinout</a>
+          <a href="#resources">Resources</a>
+        </div>
+        <a class="source-link" href="https://github.com/ruurdk/storey-peak" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">CATAPULT V2 // STRATIX V GS</p>
+          <h1 id="hero-title">STOREY PEAK<br /><span>TECHNICAL REFERENCE</span></h1>
+          <p class="hero-intro">Board-level documentation for the Storey Peak FPGA accelerator: two PCIe Gen3 ×8 hard links, a 72-bit DDR3L interface, and two 40G-class QSFP+ cages.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#board-explorer">Board layout</a>
+            <a class="button button-ghost" href="#pinout">Pin assignments</a>
+          </div>
+        </div>
+        <div class="hero-specs" aria-label="Key board specifications">
+          <div><span>FPGA</span><strong>5SGSKF40I3LNAC</strong></div>
+          <div><span>FABRIC</span><strong>~400K LE</strong></div>
+          <div><span>HOST</span><strong>GEN3 · 2× ×8</strong></div>
+          <div><span>NETWORK</span><strong>2× QSFP+ · 40G</strong></div>
+        </div>
+
+        <div class="board-shell" id="board-explorer">
+          <div class="scope-header">
+            <span>BOARD_VIEW / TOP</span>
+            <span class="scope-coordinates" aria-hidden="true">X: 0000&nbsp;&nbsp;Y: 0000</span>
+            <span>HOVER, FOCUS OR SELECT A NODE</span>
+          </div>
+          <div class="board-stage">
+            <div class="board-visual">
+              <img src="assets/storey-peak-board.png" width="1488" height="1057" alt="Front-side photograph of a Storey Peak FPGA accelerator card with two QSFP cages, FPGA heatsink, DDR3L packages, headers, and a PCIe edge connector." fetchpriority="high" />
+
+              <button class="hotspot is-active" style="--x: 67%; --y: 43%" data-feature="fpga" aria-label="Inspect the Stratix V FPGA" aria-pressed="true"><span>U1</span></button>
+              <button class="hotspot" style="--x: 24%; --y: 51%" data-feature="qsfp" aria-label="Inspect the dual QSFP plus cages" aria-pressed="false"><span>XCVR</span></button>
+              <button class="hotspot" style="--x: 84%; --y: 43%" data-feature="memory" aria-label="Inspect the DDR3L memory" aria-pressed="false"><span>DDR</span></button>
+              <button class="hotspot" style="--x: 58%; --y: 85%" data-feature="pcie" aria-label="Inspect the PCIe Gen3 edge interface" aria-pressed="false"><span>J4</span></button>
+              <button class="hotspot" style="--x: 71%; --y: 7%" data-feature="clock" aria-label="Inspect the clock network" aria-pressed="false"><span>CLK</span></button>
+              <button class="hotspot" style="--x: 31%; --y: 20%" data-feature="manage" aria-label="Inspect management and debug interfaces" aria-pressed="false"><span>MGMT</span></button>
+              <button class="hotspot" style="--x: 22%; --y: 52%" data-feature="power" aria-label="Inspect the power subsystem" aria-pressed="false"><span>PWR</span></button>
+
+              <aside class="feature-balloon" id="feature-balloon" aria-live="polite" hidden>
+                <button class="feature-balloon-close" type="button" aria-label="Close component details">×</button>
+                <p class="feature-balloon-kicker" id="balloon-kicker"></p>
+                <h3 id="balloon-title"></h3>
+                <p class="feature-balloon-copy" id="balloon-copy"></p>
+                <ul class="feature-balloon-chips" id="balloon-chips"></ul>
+                <p class="feature-balloon-connection"><span>CONNECTION</span><strong id="balloon-connection"></strong></p>
+              </aside>
+            </div>
+            <div class="scan-corner scan-corner-tl" aria-hidden="true"></div>
+            <div class="scan-corner scan-corner-br" aria-hidden="true"></div>
+          </div>
+          <div class="inspector" aria-live="polite">
+            <div class="inspector-index" id="feature-index">01 / 07</div>
+            <div>
+              <p class="inspector-kicker" id="feature-kicker">COMPUTE FABRIC · U1</p>
+              <h2 id="feature-title">Intel Stratix V GS</h2>
+            </div>
+            <p id="feature-copy">DSP-optimized 5SGSKF40I3LNAC FPGA. The production part exposes hardened PCIe and high-speed transceiver blocks around a large programmable fabric.</p>
+            <dl id="feature-stats">
+              <div><dt>PART</dt><dd>5SGSKF40I3LNAC</dd></div>
+              <div><dt>CLASS</dt><dd>Stratix V GS</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="image-note">The front view uses the supplied Storey Peak photograph with its checkerboard background removed. Component identity and pin data are sourced independently from the BOM and reference QSF.</p>
+      </section>
+
+      <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-heading">
+          <p class="eyebrow">ARCHITECTURE / SIGNAL PATH</p>
+          <h2 id="architecture-title">Board architecture</h2>
+          <p>The FPGA connects to two independent PCIe Gen3 ×8 links, a local 72-bit DDR3L bus, and two four-lane QSFP+ interfaces. Both PCIe links share one physical ×16 connector.</p>
+        </div>
+        <div class="signal-map" aria-label="Simplified Storey Peak architecture diagram">
+          <div class="signal-node host-node">
+            <span class="node-id">HOST</span>
+            <strong>PCIe Gen3 ×16</strong>
+            <small>2 independent ×8 links</small>
+          </div>
+          <div class="signal-bus bus-a" aria-hidden="true"><span>~ 128 GT/s RAW</span></div>
+          <div class="signal-node fpga-node">
+            <span class="node-id">U1</span>
+            <strong>STRATIX V GS</strong>
+            <small>5SGSKF40I3LNAC</small>
+            <div class="fabric-grid" aria-hidden="true"></div>
+          </div>
+          <div class="signal-bus bus-b" aria-hidden="true"><span>72-BIT SSTL</span></div>
+          <div class="signal-node memory-node">
+            <span class="node-id">U46—U64</span>
+            <strong>DDR3L + ECC</strong>
+            <small>9 × 4 Gb · 72-bit bus</small>
+          </div>
+          <div class="signal-bus bus-c" aria-hidden="true"><span>8 × XCVR</span></div>
+          <div class="signal-node qsfp-node">
+            <span class="node-id">XCVR1 / XCVR2</span>
+            <strong>2 × QSFP+</strong>
+            <small>4 lanes per cage · 40G class</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section interfaces" id="interfaces" aria-labelledby="interfaces-title">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">INTERFACES / ELECTRICAL SUMMARY</p>
+            <h2 id="interfaces-title">Board interfaces</h2>
+          </div>
+          <p>These are board-level connections and devices confirmed by the collected BOM and reference design. “Accessible” distinguishes external connectors from fixed on-board buses.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-card-wide">
+            <div class="card-top"><span class="card-code">J4 / HIP0+1</span><span class="badge">EXTERNAL</span></div>
+            <h3>PCIe Gen3 · 2× ×8 bifurcated</h3>
+            <p>The gold-finger ×16 edge carries two electrically independent eight-lane links into separate hardened PCIe blocks. The host must support ×8/×8 bifurcation for both functions; otherwise only one link may enumerate.</p>
+            <dl class="spec-list">
+              <div><dt>Lanes</dt><dd>16 total · 8 per HIP</dd></div>
+              <div><dt>Line rate</dt><dd>8.0 GT/s per lane</dd></div>
+              <div><dt>I/O</dt><dd>1.5-V PCML · HCSL refclk</dd></div>
+            </dl>
+          </article>
+          <article class="feature-card">
+            <div class="card-top"><span class="card-code">XCVR1 / XCVR2</span><span class="badge">EXTERNAL</span></div>
+            <h3>Dual QSFP+</h3>
+            <p>Two SFF-8636 cages, each wired for four transmit and four receive lanes. Module management is on separate 2.5 V I²C buses; inserted modules typically respond at 0x50.</p>
+            <dl class="spec-list">
+              <div><dt>Capacity</dt><dd>2 × 40G class</dd></div>
+              <div><dt>Serial lanes</dt><dd>8 TX + 8 RX signals</dd></div>
+            </dl>
+          </article>
+          <article class="feature-card">
+            <div class="card-top"><span class="card-code">U46—U64</span><span class="badge badge-internal">ON-BOARD</span></div>
+            <h3>4.5 GB DDR3L</h3>
+            <p>Nine SK hynix H5TC4G83BFR devices form a 72-bit interface: 64 data bits plus eight ECC bits. The reference design uses SSTL-135 with calibrated 40 Ω termination.</p>
+            <dl class="spec-list">
+              <div><dt>Organization</dt><dd>9 × 4 Gb ×8</dd></div>
+              <div><dt>Bus</dt><dd>72 data bits · 9 strobes</dd></div>
+            </dl>
+          </article>
+          <article class="feature-card">
+            <div class="card-top"><span class="card-code">CN1 / J3 / J5</span><span class="badge">EXTERNAL</span></div>
+            <h3>USB, JTAG & debug</h3>
+            <p>An FT232H bridges USB to board programming/debug functions. The board exposes external and internal USB plus a JTAG header; community drivers integrate the FTDI path with Quartus.</p>
+            <dl class="spec-list">
+              <div><dt>Bridge</dt><dd>FTDI FT232H</dd></div>
+              <div><dt>Flash</dt><dd>256 Mbit Micron NOR</dd></div>
+            </dl>
+          </article>
+          <article class="feature-card">
+            <div class="card-top"><span class="card-code">OSC2 / OSC3</span><span class="badge badge-internal">ON-BOARD</span></div>
+            <h3>Clock fabric</h3>
+            <p>A fixed 125 MHz source and programmable IDT8N4Q001 oscillator feed the memory/transceiver domains. The documented programmable default is 644.53125 MHz.</p>
+            <dl class="spec-list">
+              <div><dt>Fixed</dt><dd>125 MHz</dd></div>
+              <div><dt>Programmable</dt><dd>I²C address 0x6E</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section pinout" id="pinout" aria-labelledby="pinout-title">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">PIN DATABASE / QSF</p>
+            <h2 id="pinout-title">FPGA package pin assignments</h2>
+          </div>
+          <p>The table expands the reference design into searchable signal assignments. QSFP transceiver assignments are intentionally marked “reference-commented” because they appear commented in the community QSF.</p>
+        </div>
+
+        <div class="pin-map" aria-label="FPGA interface group map">
+          <button data-pin-group="PCIe 1"><span>HIP 0</span><strong>PCIe ×8</strong><small>33 assignments</small></button>
+          <button data-pin-group="PCIe 2"><span>HIP 1</span><strong>PCIe ×8</strong><small>33 assignments</small></button>
+          <button data-pin-group="QSFP 0"><span>XCVR BANK</span><strong>QSFP 0</strong><small>8 lane pairs</small></button>
+          <div class="pin-map-core" aria-hidden="true"><span>5SGSKF40</span><strong>STRATIX V</strong><i></i></div>
+          <button data-pin-group="QSFP 1"><span>XCVR BANK</span><strong>QSFP 1</strong><small>8 lane pairs</small></button>
+          <button data-pin-group="DDR3L"><span>I/O BANKS</span><strong>DDR3L</strong><small>72-bit + control</small></button>
+          <button data-pin-group="Management"><span>2.5 V I/O</span><strong>MGMT / I²C</strong><small>8 assignments</small></button>
+        </div>
+
+        <div class="pin-toolbar" aria-label="Pin table filters">
+          <label class="search-field">
+            <span>SEARCH NET OR PIN</span>
+            <input id="pin-search" type="search" placeholder="e.g. PCIE2, A23, DQS" autocomplete="off" />
+          </label>
+          <label>
+            <span>INTERFACE</span>
+            <select id="group-filter"><option value="All">All interfaces</option></select>
+          </label>
+          <label>
+            <span>I/O STANDARD</span>
+            <select id="standard-filter">
+              <option value="All">All standards</option>
+              <option value="1.5-V PCML">1.5-V PCML</option>
+              <option value="SSTL-135">SSTL-135</option>
+              <option value="Differential SSTL-135">Differential SSTL-135</option>
+              <option value="2.5 V">2.5 V</option>
+              <option value="HCSL">HCSL</option>
+              <option value="LVDS">LVDS</option>
+            </select>
+          </label>
+          <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+        </div>
+
+        <div class="table-status">
+          <p id="pin-count" aria-live="polite">Loading assignments…</p>
+          <div class="status-legend"><span><i class="active-key"></i> active QSF</span><span><i class="comment-key"></i> commented reference</span></div>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable FPGA pin assignments">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Interface</th>
+                <th scope="col">Signal / net</th>
+                <th scope="col">FPGA package pin</th>
+                <th scope="col">Direction</th>
+                <th scope="col">I/O standard</th>
+                <th scope="col">Voltage</th>
+                <th scope="col">Board connection</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="pin-table-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note"><strong>Engineering note:</strong> Treat this as a navigation aid, not a substitute for electrical verification. Compare against your card revision, the latest reference QSF, and Quartus pin planner before compiling or attaching hardware.</p>
+        <p class="table-note"><strong>Accessible I/O:</strong> The card has no general-purpose GPIO expansion header. Externally reachable FPGA data paths are the bifurcated PCIe edge and two QSFP+ cages; USB/JTAG is the programming path. DDR3L, LEDs, clocking, monitoring, and most I²C nets are fixed on-board connections.</p>
+      </section>
+
+      <section class="section resources" id="resources" aria-labelledby="resources-title">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">RESOURCES / SOURCE MATERIAL</p>
+            <h2 id="resources-title">Reference material</h2>
+          </div>
+          <p>No public official development-kit manual is known for Storey Peak. The available documentation consists of community board inspection, reverse engineering, and open reference designs.</p>
+        </div>
+        <div class="resource-list">
+          <a href="https://github.com/ruurdk/storey-peak" rel="noreferrer">
+            <span class="resource-type">INDEX / BOM</span><strong>Collected Storey Peak resources</strong><p>Board overview, BOM, firmware, JTAG tooling, and linked reverse-engineering work.</p><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://github.com/j-marjanovic/pp-sp-reference-design" rel="noreferrer">
+            <span class="resource-type">QUARTUS PROJECT</span><strong>Pikes Peak / Storey Peak reference design</strong><p>Nios II bring-up design, QSF pin assignments, timing constraints, and software.</p><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.devops.lol/azure-fpga/" rel="noreferrer">
+            <span class="resource-type">TUTORIAL</span><strong>Windows board bring-up</strong><p>Quartus, FT232H/JTAG, custom-device support, reference-design compilation, and Nios II setup.</p><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-7.html" rel="noreferrer">
+            <span class="resource-type">REVERSE ENGINEERING</span><strong>Stratix V accelerator analysis</strong><p>DDR3 and PCIe investigation for Storey Peak, Pikes Peak, and related Catapult hardware.</p><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://github.com/ruurdk/sv_second_pcie_hip" rel="noreferrer">
+            <span class="resource-type">QUARTUS PATCH</span><strong>Enable the second PCIe hard IP</strong><p>Community work required to expose the second hardened PCIe block in Quartus.</p><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://github.com/ruurdk/jtag-quartus-ft232h" rel="noreferrer">
+            <span class="resource-type">JTAG / LINUX</span><strong>FT232H Quartus bridge</strong><p>Use the on-board FTDI device as a programming cable under Linux.</p><i aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </section>
+
+      <section class="provenance" aria-labelledby="provenance-title">
+        <div>
+          <p class="eyebrow">PROVENANCE / CONFIDENCE</p>
+          <h2 id="provenance-title">Source scope and confidence</h2>
+        </div>
+        <p>Board specifications and the BOM follow the collected Storey Peak repository. Package-pin mappings and I/O standards follow the community reference QSF. Commented QSFP constraints are preserved as commented—not promoted to active assignments. Validate against physical hardware before use.</p>
+        <a href="https://github.com/j-marjanovic/pp-sp-reference-design/blob/master/project/otma_bringup.qsf" rel="noreferrer">Inspect the source QSF <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="wordmark" href="#top"><span>STOREY_PEAK</span></a>
+      <p>Unofficial, community-maintained hardware documentation.</p>
+      <p class="footer-code">DOC_REV 1.0 // 2026</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
