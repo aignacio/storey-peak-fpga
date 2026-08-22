@@ -12,9 +12,9 @@
   --signal: #ffb000;
   --signal-soft: #d99800;
   --danger: #dc765f;
-  --sans: Inter, Aptos, "Helvetica Neue", Arial, sans-serif;
-  --display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
-  --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", "Cascadia Code", Consolas, monospace;
   --z-base: 0;
   --z-hotspot: 10;
   --z-nav: 20;
